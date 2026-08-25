@@ -101,7 +101,7 @@ V Kết thúc chương trình hỏi người dùng: Bạn có muốn tiếp tụ
 phần mềm không? Nếu chọn không thì thoát ctrinh */
 while(true){
     let a = Number(prompt("Nhập vào a > 0: "));
-    while (!Number.isInteger || a <= 0){
+    while (!Number.isInteger(a) || a <= 0){
         a = Number(prompt("Nhập lại a, a phải là số nguyên dương"));
     }
     // Kiểm tra số nguyên tố
