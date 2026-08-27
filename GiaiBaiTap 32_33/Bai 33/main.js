@@ -9,6 +9,8 @@ V 5. Tính tổng các phần tử trong mảng
 6. Cho người dùng nhập 1 số bất kỳ, kiểm tra số đó có tồn tại trong mảng hay không, nếu có
 xuất ra vị trí index của số đó trong mảng
 */
+/*
+Cách 1
 
 //1.
 let M = [];
@@ -57,3 +59,62 @@ for (let k = 0 ; k < M.length; k++){
     }
 }
 console.log(`Số ${checkNumber} xuất hiện tại vị trí index: ${arrCheck}`);
+*/
+// Cách 2.
+//1. Tạo mảng ngẫu nhiên với n phần tử
+function createRandomArray(n){
+    let arr = [];
+    for (let i = 0; i<n; i++){
+        arr.push(Math.floor(Math.random() * 100));
+    }
+    return arr;
+}
+
+let n = Number(prompt("Nhập số phần tử của mảng"));
+let randomArray = createRandomArray(n);
+
+//2.Xuất các giá trị trong mảng
+console.log ("====== Mảng ban đầu ======");
+console.log(randomArray);
+// in ra chuỗi dùng join
+console.log("Mảng: " + randomArray.join(", "));
+
+//3. Đảo ngược mảng, và xuất mảng sau khi đảo ngược
+console.log("====== MẢNG SAU KHI ĐẢO NGƯỢC ======")
+let reversedArray = randomArray.slice().reverse();
+console.log(reversedArray);
+
+//4. sắp xếp mảng tăng dần
+function sortArray(arr){
+    return arr.sort((a,b) => a-b);
+}
+console.log("====== MẢNG SAU KHI SẮP XẾP ======");
+let sortedArray = sortArray([...randomArray]);
+console.log(sortedArray);
+
+//5. Tính tổng các phần tử trong mảng
+function sum(arr){
+    return arr.reduce((a,b) => a+b,0);
+}
+console.log("====== TỔNG CÁC PHẦN TỬ TRONG MẢNG ======");
+let sumArr = sum(randomArray);
+console.log("Tổng: " + sumArr);
+
+//6. Cho người dùng nhập 1 số bất kỳ, kiểm tra số đó có tồn tại trong mảng hay không, nếu có
+//xuất ra vị trí index của số đó trong mảng
+// Nhập liệu
+let numberSearch = Number(prompt("Nhập số cần kiểm tra"));
+// dùng for để duyệt mảng theo index và kiểm tra
+let indexArr = [];
+for (let i = 0; i <randomArray.length; i++){
+    if (numberSearch === randomArray[i]){
+        indexArr.push(i);
+    };
+}
+
+// Kiểm tra nếu mảng rỗng thì thong báo không có
+if (indexArr.length === 0){
+    console.log(`Không có số ${numberSearch} trong mảng`);
+}else{
+    console.log(`Số ${numberSearch} xuất hiện tại ví trí index `+ indexArr.join());
+}
